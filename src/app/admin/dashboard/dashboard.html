@@ -1,0 +1,189 @@
+    <div class="dashboard">
+      <header>
+        <h1>Admin Dashboard</h1>
+        <div class="header-actions">
+          <button class="settings-btn" (click)="showSettings = true">⚙️ Settings</button>
+          <button class="logout-btn" (click)="logout()">Logout</button>
+        </div>
+      </header>
+<!-- Tab Navigation -->
+      <div class="tab-navigation">
+        <button 
+          [class.active]="activeTab === 'reels'"
+          (click)="activeTab = 'reels'">
+          📹 Reels
+        </button>
+        <button 
+          [class.active]="activeTab === 'events'"
+          (click)="activeTab = 'events'">
+          📅 Events
+        </button>
+        <button 
+          [class.active]="activeTab === 'email'"
+          (click)="activeTab = 'email'">
+          ✉️ Email Campaign
+        </button>
+      </div>
+
+      <!-- Reels Section -->
+      <div *ngIf="activeTab === 'reels'">
+        <section class="upload-section">
+          <h2>Add New Reel</h2>
+          <div class="upload-form">
+            <input type="text" [(ngModel)]="newTitle" placeholder="Reel title">
+            <input type="file" #fileInput accept="video/*" (change)="onFileSelected($event)">
+            <button (click)="uploadReel()" [disabled]="!selectedFile">Upload</button>
+          </div>
+        </section>
+
+        <section class="reels-section">
+          <h2>Your Reels ({{ reels.length }})</h2>
+          <p class="hint">Drag to reorder</p>
+          
+          <div cdkDropList (cdkDropListDropped)="drop($event)" class="reels-list">
+            <div *ngFor="let reel of reels; let i = index" cdkDrag class="reel-item">
+              <span class="drag-handle" cdkDragHandle>☰</span>
+              <span class="reel-number">{{ i + 1 }}</span>
+              <div class="reel-info">
+                <strong>{{ reel.title }}</strong>
+                <small>{{ reel.filename }}</small>
+              </div>
+              <div class="reel-actions">
+                <button 
+                  [class.active]="reel.active"
+                  (click)="toggleActive(reel.id)">
+                  {{ reel.active ? '✓ Active' : 'Inactive' }}
+                </button>
+                <button class="delete-btn" (click)="deleteReel(reel.id)">🗑</button>
+              </div>
+            </div>
+          </div>
+
+          <p *ngIf="reels.length === 0" class="empty">No reels yet. Upload your first one!</p>
+        </section>
+      </div>
+
+      <!-- Events Section -->
+      <div *ngIf="activeTab === 'events'">
+        <section class="event-section">
+          <h2>Add New Event</h2>
+          <div class="event-form">
+            <input type="text" [(ngModel)]="newEvent.title" placeholder="Event title">
+            <textarea [(ngModel)]="newEvent.description" placeholder="Event description"></textarea>
+            <input type="date" [(ngModel)]="eventDate">
+            <input type="time" [(ngModel)]="newEvent.startTime" placeholder="Start time">
+            <input type="time" [(ngModel)]="newEvent.endTime" placeholder="End time">
+            <input type="text" [(ngModel)]="newEvent.location" placeholder="Location">
+            <select [(ngModel)]="newEvent.category">
+              <option value="">Select category</option>
+              <option value="meeting">Meeting</option>
+              <option value="workshop">Workshop</option>
+              <option value="social">Social</option>
+              <option value="deadline">Deadline</option>
+            </select>
+            <button (click)="addEvent()" [disabled]="!newEvent.title || !eventDate">Add Event</button>
+          </div>
+        </section>
+
+        <section class="events-list-section">
+          <h2>Upcoming Events ({{ events.length }})</h2>
+          <div class="events-grid">
+            <div *ngFor="let event of events" class="event-card">
+              <div class="event-header">
+                <h3>{{ event.title }}</h3>
+                <button class="delete-btn" (click)="deleteEvent(event.id)">×</button>
+              </div>
+              <p>{{ event.description }}</p>
+              <div class="event-details">
+                <span>📅 {{ event.date | date:'shortDate' }}</span>
+                <span>⏰ {{ event.startTime }} - {{ event.endTime }}</span>
+                <span *ngIf="event.location">📍 {{ event.location }}</span>
+              </div>
+            </div>
+          </div>
+          <p *ngIf="events.length === 0" class="empty">No events scheduled</p>
+        </section>
+      </div>
+
+      <!-- Email Section -->
+      <div *ngIf="activeTab === 'email'">
+        <section class="email-section">
+          <h2>Email Campaign</h2>
+          
+          <div class="email-list-upload">
+            <h3>Email List</h3>
+            <input type="file" accept=".csv,.txt" (change)="onEmailListUpload($event)">
+            <p class="hint">Upload a CSV or TXT file with email addresses</p>
+            <div *ngIf="emailList.length > 0" class="email-count">
+              ✅ {{ emailList.length }} emails loaded
+            </div>
+          </div>
+
+          <div class="email-compose">
+            <h3>Compose Email</h3>
+            <input class="email-subject" type="text" [(ngModel)]="emailSubject" placeholder="Email subject">
+            <textarea [(ngModel)]="emailBody" placeholder="Email body" rows="10"></textarea>
+            
+            <div class="checkbox">
+               
+              <label>
+                <input type="checkbox" [(ngModel)]="includeLatestReel">
+                Include latest reel as attachment
+              </label>
+              
+              <label>
+                 <input type="checkbox" [(ngModel)]="includeEventCalendar">
+                Include upcoming events
+              </label>
+            </div>
+
+            <div class="email-actions">
+              <button (click)="sendTestEmail()" class="secondary">Send Test Email</button>
+              <button 
+                (click)="sendEmailCampaign()" 
+                [disabled]="!emailSubject || !emailBody || emailList.length === 0"
+                class="primary">
+                Send to All ({{ emailList.length }} recipients)
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Settings Modal -->
+      <div class="modal-overlay" *ngIf="showSettings" (click)="showSettings = false">
+        <div class="modal" (click)="$event.stopPropagation()">
+          <h2>Settings</h2>
+          
+          <div class="settings-section">
+            <h3>Login Credentials</h3>
+            <div class="form-group">
+              <label>New Username</label>
+              <input type="text" [(ngModel)]="newUsername">
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" [(ngModel)]="newPassword">
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>Gmail Settings</h3>
+            <div class="form-group">
+              <label>Gmail Address</label>
+              <input type="email" [(ngModel)]="gmailAddress" placeholder="your-email@gmail.com">
+            </div>
+            <div class="form-group">
+              <label>App Password</label>
+              <input type="password" [(ngModel)]="gmailAppPassword" placeholder="Gmail app password">
+              <small>Generate an app password from Google Account settings</small>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button (click)="showSettings = false">Cancel</button>
+            <button class="primary" (click)="saveSettings()">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>

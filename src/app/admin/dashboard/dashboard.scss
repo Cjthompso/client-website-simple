@@ -1,0 +1,379 @@
+ .dashboard {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    
+    .header-actions { 
+      display: flex; 
+      gap: 1rem; 
+    }
+    
+    .tab-navigation {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 1rem;
+    }
+    
+    .tab-navigation button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1rem;
+      border-radius: 4px 4px 0 0;
+    }
+    
+    .tab-navigation button.active {
+      background: #007bff;
+      color: white;
+    }
+   
+    .logout-btn {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    .settings-btn {
+      background: #6c757d;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    section {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    h2 { 
+      margin: 0 0 1rem;
+      color: #333;
+    }
+    
+    h3 {
+      margin: 1rem 0;
+      color: #555;
+    }
+    
+    /* Reels Styles */
+    .upload-form, .event-form {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .upload-form input[type="text"],
+    .event-form input,
+    .event-form textarea,
+    .event-form select {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    
+    .event-form textarea {
+      min-width: 100%;
+      resize: vertical;
+    }
+    
+    .upload-form button,
+    .event-form button {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    .upload-form button:disabled,
+    .event-form button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    
+    /* Events Styles */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    
+    .event-card {
+      background: #f8f9fa;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+    }
+    
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+    }
+    
+    .event-card h3 {
+      margin: 0 0 0.5rem;
+      color: #333;
+    }
+    
+    .event-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    /* Email Styles */
+    .email-section {
+      max-width: 800px;
+    }
+    
+    .email-list-upload {
+      margin-bottom: 2rem;
+    }
+    
+    .email-compose textarea {
+      width: 100%;
+      margin-bottom: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .email-subject{
+      margin-bottom: 10px;
+  }
+
+     .checkbox{
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    
+    
+    .email-attachments {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    
+    .email-attachments label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .email-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+    }
+    
+    .email-actions button {
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+    }
+    
+    .email-actions .primary {
+      background: #007bff;
+      color: white;
+    }
+    
+    .email-actions .secondary {
+      background: #6c757d;
+      color: white;
+    }
+    
+    .email-count {
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      background: #d4edda;
+      color: #155724;
+      border-radius: 4px;
+    }
+    
+    /* Common Styles */
+    .hint {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    
+    .empty {
+      color: #666;
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .delete-btn {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    
+    .modal {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    
+    .settings-section {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    
+    .form-group small {
+      display: block;
+      margin-top: 0.25rem;
+      color: #666;
+      font-size: 0.875rem;
+    }
+    
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .modal-actions button {
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid #ddd;
+    }
+    
+    .modal-actions .primary {
+      background: #007bff;
+      color: white;
+      border: none;
+    }
+    
+    /* Reels specific styles */
+    .reels-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .reel-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 4px;
+      cursor: move;
+    }
+    
+    .reel-item.cdk-drag-preview {
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+    
+    .drag-handle {
+      color: #999;
+    }
+    
+    .reel-number {
+      background: #007bff;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+    
+    .reel-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .reel-info small {
+      color: #666;
+    }
+    
+    .reel-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .reel-actions button {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    .reel-actions button.active {
+      background: #28a745;
+      color: white;
+      border-color: #28a745;
+    }
